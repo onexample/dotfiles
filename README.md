@@ -59,7 +59,10 @@ in `~/.oh-my-zsh`, its custom themes directory, and `~/.nvm`, with the nvm
 version pinned in `lib/common.sh` alongside the pinned nvim and tree-sitter
 versions.
 
-The scripts are written for bash 3.2, since that is what macOS ships.
+The scripts run under whatever `bash` is first on PATH, which on a newly cloned
+machine is `/bin/bash`, still 3.2 because Apple avoids GPLv3. Nothing from bash
+4 is used, which is why `stow_packages` returns a space-separated string rather
+than an array.
 
 One thing no script can do for you: selecting a Nerd Font in the terminal
 itself, which the Powerlevel10k prompt needs for its glyphs.
@@ -128,13 +131,9 @@ on Linux it is not installed at all. It stays quiet rather than erroring, so if
 completion is missing, run `npm install` and reopen the file. Highlighting works
 either way.
 
-catppuccin is the default and follows the terminal's light and dark. darcula-dark
-and neodarcula are there for the JetBrains look, and the default is one `active`
-line in `lua/config/colorscheme.lua`. Neither Darcula Contrast nor Islands Dark
-has a Neovim port, in case it is tempting to go looking; neodarcula has the
-right syntax colours but a near-black background. Doing it properly would mean
-exporting the scheme from the IDE as `.icls` and handing it to
-darcula-dark.nvim as a JSON palette.
+catppuccin is the default and follows the terminal's light and dark. Also
+installed, for the JetBrains look: darcula-dark, darcula-solid, dracula and
+neodarcula. The default is one line in `lua/config/colorscheme.lua`.
 
 Plugin versions are pinned in `lazy-lock.json`, which is committed so every
 machine lands on the same ones. Update it deliberately and commit the result:
