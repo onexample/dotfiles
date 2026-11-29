@@ -1,38 +1,19 @@
-# OS or Editor files #
-._*
+# Secrets
+.env
+
+# macOS
 .DS_Store
 **/.DS_Store
-Thumbs.db
-.vim-bookmarks
-.cache
-.settings
+._*
+
+# Logs
+*.log
+
+# Editors
 .idea
-.project
-.tmproj
-*.esproj
-*.sublime-project
-*.sublime-workspace
-nbproject
 .vscode
 
-# Files that might appear on external disks
-.Spotlight-V100
-.Trashes
-
-# NPM
-.npmignore
-.npmrc
-
-# Logs and databases #
-*.log
-*.sqlite
-
-# Dependency Managers #
-node_modules
-
-# Locally Built Stuff #
-.env
-conf
-coverage
-dist
-version.json
+# zsh generated caches, written next to .zshrc when ZDOTDIR points here
+.zcompdump*
+.zsh_history
+.zsh_sessions

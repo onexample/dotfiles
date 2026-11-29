@@ -45,7 +45,7 @@ ctrl + cmd - right : yabai -m window --resize right:20:0 ; yabai -m window --res
 shift + alt - down : yabai -m window --swap south
 shift + alt - j : yabai -m window --swap south
 shift + alt - up : yabai -m window --swap north
-shift + alt - h : yabai -m window --swap north
+shift + alt - k : yabai -m window --swap north
 shift + alt - left : yabai -m window --swap west
 shift + alt - h : yabai -m window --swap west
 shift + alt - right : yabai -m window --swap east
