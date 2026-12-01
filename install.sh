@@ -19,7 +19,7 @@ Options:
 Steps, each skipped when already satisfied:
   1. packages: Homebrew and ./Brewfile on macOS, the distro package manager
      plus upstream neovim and tree-sitter under ~/.local on Linux
-  2. oh-my-zsh, powerlevel10k and nvm (git clones)
+  2. oh-my-zsh, powerlevel10k, the zsh plugins and nvm (git clones)
   3. ~/.env from .env.example, plus the ~/.env symlink
   4. back up conflicting files, then stow
 
@@ -72,35 +72,6 @@ install_brewfile() {
   run brew bundle --file="$DOTFILES_DIR/Brewfile"
   [ "$DRY_RUN" -eq 0 ] && ok "packages in sync"
   return 0
-}
-
-clone_if_missing() {
-  # $1 destination, $2 repo url, $3 optional ref to check out
-  local destination="$1" url="$2" ref="${3:-}"
-  if [ -d "$destination/.git" ]; then
-    ok "$(basename "$destination") already present"
-    return 0
-  fi
-  if [ -e "$destination" ]; then
-    warn "$destination exists but is not a git clone, leaving it alone"
-    return 0
-  fi
-  if [ -n "$ref" ]; then
-    run git clone --quiet "$url" "$destination"
-    run git -C "$destination" checkout --quiet "$ref"
-  else
-    run git clone --quiet --depth=1 "$url" "$destination"
-  fi
-  ok "cloned $(basename "$destination")"
-}
-
-install_prerequisites() {
-  step "Shell prerequisites"
-  # Plain clones rather than the upstream curl installers: those rewrite
-  # .zshrc and append their own nvm block, both of which this repo owns.
-  clone_if_missing "$OMZ_DIR" https://github.com/ohmyzsh/ohmyzsh.git
-  clone_if_missing "$P10K_DIR" https://github.com/romkatv/powerlevel10k.git
-  clone_if_missing "${NVM_DIR:-$NVM_DIR_DEFAULT}" https://github.com/nvm-sh/nvm.git "$NVM_VERSION"
 }
 
 setup_env_file() {

@@ -83,6 +83,7 @@ update_packages() {
 
 pull_repo
 update_packages
+install_prerequisites
 deploy_packages $(stow_packages)
 
 step "Done"

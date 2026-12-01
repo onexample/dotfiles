@@ -52,12 +52,12 @@ The language servers are skipped on Linux, where no distro packages them
 usefully. `lua/config/lsp.lua` enables a server only when its binary exists, so
 their absence is silent rather than an error. Install either by hand to get it.
 
-Both platforms get oh-my-zsh, Powerlevel10k and nvm as git clones rather than
-packages, because their own installers rewrite `.zshrc` and brew's layout
-matches neither the theme path nor the `nvm.sh` that `.zshrc` sources. They land
-in `~/.oh-my-zsh`, its custom themes directory, and `~/.nvm`, with the nvm
-version pinned in `lib/common.sh` alongside the pinned nvim and tree-sitter
-versions.
+Both platforms get oh-my-zsh, Powerlevel10k, two zsh plugins and nvm as git
+clones rather than packages, because their own installers rewrite `.zshrc` and
+brew's layout matches neither the theme path nor the `nvm.sh` that `.zshrc`
+sources. They land in `~/.oh-my-zsh`, its custom themes and plugins
+directories, and `~/.nvm`, with the nvm version pinned in `lib/common.sh`
+alongside the pinned nvim and tree-sitter versions.
 
 The scripts run under whatever `bash` is first on PATH, which on a newly cloned
 machine is `/bin/bash`, still 3.2 because Apple avoids GPLv3. Nothing from bash
@@ -89,8 +89,9 @@ Afterwards, fill in `~/dotfiles/.env` and run `exec zsh`.
 cd ~/dotfiles && ./sync.sh
 ```
 
-Pulls, installs anything new from the Brewfile, and re-links. It skips the pull
-if the working tree is dirty, so local edits are never clobbered.
+Pulls, installs anything new from the Brewfile, clones any prerequisite that is
+missing, and re-links. It skips the pull if the working tree is dirty, so local
+edits are never clobbered.
 
 Both scripts take `--dry-run` to show what they would do without touching
 anything, `--yes` for unattended runs, and `--help`.
@@ -102,6 +103,10 @@ numbered files sourced in order: PATH and Homebrew, secrets, oh-my-zsh, nvm.
 OS-specific behaviour goes in `os/darwin.zsh` or `os/linux.zsh`, picked from
 `$OSTYPE`. Anything belonging to one machine alone goes in `~/.zshrc.local`,
 which is not tracked and which the scripts never touch.
+
+On top of what oh-my-zsh bundles, `conf.d/20-omz.zsh` loads zsh-autosuggestions
+and zsh-syntax-highlighting. The second has to stay last in that plugin list,
+since it wraps the ZLE widgets the earlier plugins define.
 
 Most things that look machine-specific are not. Guard on whether something
 exists and one tracked line works everywhere:
