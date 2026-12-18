@@ -96,13 +96,28 @@ ensure_brew_on_path() {
 
 # --- packages: macos --------------------------------------------------------
 
+WINDOW_MANAGER_TAP="asmvik/formulae"
+
 # Homebrew 7 will not load formulae from a third-party tap until it is trusted.
 # Until then `brew bundle` stalls or fails non-interactively, and worse,
 # `brew bundle check` reports yabai and skhd as missing even when both are
 # installed, so sync.sh would offer to reinstall them on every run.
-trust_tap_formulae() {
+#
+# The tap is cloned here rather than left to `brew bundle`, which would
+# otherwise do it: brew records trust under the identity it resolves from a tap
+# it already has, and with no tap present it stores the literal
+# "asmvik/formulae/yabai", which then matches nothing. Trusting before tapping
+# therefore does nothing on exactly the fresh machine this is here for.
+# Re-tapping an existing tap is a no-op.
+ensure_tap_trusted() {
   local formula
-  for formula in koekeishiya/formulae/yabai koekeishiya/formulae/skhd; do
+  if [ "$DRY_RUN" -eq 1 ]; then
+    info "would run: brew tap $WINDOW_MANAGER_TAP"
+  else
+    brew tap "$WINDOW_MANAGER_TAP" >/dev/null 2>&1 \
+      || warn "could not tap $WINDOW_MANAGER_TAP"
+  fi
+  for formula in "$WINDOW_MANAGER_TAP/yabai" "$WINDOW_MANAGER_TAP/skhd"; do
     if [ "$DRY_RUN" -eq 1 ]; then
       info "would run: brew trust --formula $formula"
     else

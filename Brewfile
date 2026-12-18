@@ -5,7 +5,11 @@
 # Usage:
 #   brew bundle --file=~/dotfiles/Brewfile
 
-tap "koekeishiya/formulae"
+# yabai and skhd. Tapped under asmvik, not the koekeishiya that every guide
+# names: the author renamed the account, and a different account has since
+# registered the old name, so koekeishiya/formulae resolves only by a GitHub
+# redirect that lasts until that account creates a repo of the same name.
+tap "asmvik/formulae"
 
 # Required to deploy this repo into $HOME
 brew "stow"
@@ -44,8 +48,8 @@ brew "typescript-language-server"
 
 # --- window management -------------------------------------------------------
 # .config/yabai/yabairc and .config/skhd/skhdrc
-brew "koekeishiya/formulae/yabai"
-brew "koekeishiya/formulae/skhd"
+brew "asmvik/formulae/yabai"
+brew "asmvik/formulae/skhd"
 
 # Nerd font for the powerlevel10k prompt in .zshrc.
 # The terminal must also be set to use it.

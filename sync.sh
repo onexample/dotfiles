@@ -66,7 +66,7 @@ update_packages() {
   fi
   # Before the check, not just before an install: an untrusted tap makes the
   # check report installed formulae as missing.
-  trust_tap_formulae
+  ensure_tap_trusted
   if brew bundle check --file="$DOTFILES_DIR/Brewfile" >/dev/null 2>&1; then
     ok "already in sync"
     return 0

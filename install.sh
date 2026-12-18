@@ -68,7 +68,7 @@ install_brewfile() {
     warn "brew not available, skipping"
     return 0
   fi
-  trust_tap_formulae
+  ensure_tap_trusted
   run brew bundle --file="$DOTFILES_DIR/Brewfile"
   [ "$DRY_RUN" -eq 0 ] && ok "packages in sync"
   return 0
